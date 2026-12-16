@@ -320,3 +320,41 @@ class ResumeTests(unittest.TestCase):
         client = Client(api_key="test", opener=opener)
         _status, _headers, body = client._request("https://example.test/img")
         self.assertEqual(body, full)
+
+
+class SignInTests(unittest.TestCase):
+    def test_device_flow_signs_in_and_caches_key(self):
+        import tempfile
+        from pollinations_client import sign_in
+
+        calls = []
+
+        def opener(request, timeout=None):
+            calls.append((request.full_url,
+                          json.loads(request.data.decode("utf-8"))))
+            if request.full_url.endswith("/api/device/code"):
+                body = {"device_code": "dev-1", "user_code": "ABCD-1234",
+                        "verification_uri_complete":
+                            "https://enter.pollinations.ai/device"
+                            "?user_code=ABCD-1234",
+                        "expires_in": 1800, "interval": 1}
+            elif len(calls) == 2:
+                body = {"error": "authorization_pending"}
+            else:
+                body = {"access_token": "sk_test", "token_type": "bearer"}
+            return _FakeResponse(200, json.dumps(body).encode("utf-8"))
+
+        printed = []
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "credentials.json")
+            key = sign_in(opener=opener, sleep=lambda _s: None,
+                          print_fn=printed.append,
+                          credentials_path=path)
+            self.assertEqual(key, "sk_test")
+            with open(path, encoding="utf-8") as fh:
+                self.assertEqual(json.load(fh), {"apiKey": "sk_test"})
+        # Scoped request, and the user is shown where to approve.
+        self.assertEqual(calls[0][1]["models"], "text,image,audio,video")
+        self.assertTrue(any("user_code=ABCD-1234" in line
+                            for line in printed))
+        self.assertNotIn("sk_test", " ".join(printed))
