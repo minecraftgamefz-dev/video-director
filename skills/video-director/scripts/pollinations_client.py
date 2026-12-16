@@ -1,8 +1,12 @@
 """Minimal Pollinations API client for the video director.
 
-The API key comes from the POLLINATIONS_API_KEY environment
-variable or ~/.pollinations/credentials.json (field "apiKey"); it is
-never printed or logged.
+Sign-in follows Pollinations Pay (BRING_YOUR_OWN_POLLEN.md): on first
+run the user approves a scoped key in their browser via the device
+flow, so generation is charged to their own balance and they never
+have to create or paste an API key. The approved key is cached in
+~/.pollinations/credentials.json (field "apiKey"); a
+POLLINATIONS_API_KEY environment variable, when set, takes
+precedence for automation. The key is never printed or logged.
 
 Downloads from gen.pollinations.ai can truncate mid-body on some
 networks (observed with stdlib urllib through a proxy: bodies cut at
@@ -26,6 +30,7 @@ import urllib.parse
 import urllib.request
 
 GEN_BASE = "https://gen.pollinations.ai"
+ENTER_BASE = "https://enter.pollinations.ai"
 USER_AGENT = "video-director/1.0.0 (+pollinations quest 22497)"
 
 TEXT_MODEL = "openai/gpt-5.4-nano"
@@ -42,13 +47,91 @@ class PollinationsError(Exception):
         super().__init__("HTTP %s: %s" % (status, body_text[:500]))
 
 
+def _credentials_path():
+    return os.path.expanduser("~/.pollinations/credentials.json")
+
+
+def _post_json(url, payload, opener=None):
+    request = urllib.request.Request(
+        url,
+        data=json.dumps(payload).encode("utf-8"),
+        headers={"User-Agent": USER_AGENT,
+                 "Content-Type": "application/json"},
+    )
+    open_fn = opener or urllib.request.urlopen
+    try:
+        with open_fn(request, timeout=30) as response:
+            return json.loads(response.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        # The device-token endpoint reports authorization_pending as an
+        # error body; surface it as data so the poll loop can continue.
+        try:
+            return json.loads(exc.read().decode("utf-8"))
+        except (ValueError, AttributeError):
+            raise PollinationsError(exc.code, "sign-in request failed")
+
+
+def sign_in(opener=None, sleep=time.sleep, print_fn=print,
+            credentials_path=None):
+    """Pollinations Pay device flow: the user approves a scoped key in
+    their browser; no key is created or pasted by hand. Returns the
+    approved key and caches it for the next run."""
+    # Scoped to the model categories this pipeline calls, small budget,
+    # short life; the user sees and can change all three on the
+    # consent screen, and can revoke the key at enter.pollinations.ai.
+    data = _post_json(
+        ENTER_BASE + "/api/device/code",
+        {"models": "text,image,audio,video", "budget": 5, "expiry": 30,
+         "scope": "usage"},
+        opener=opener)
+    if "device_code" not in data:
+        raise PollinationsError(0, "sign-in could not start: %s" % data)
+    url = data.get("verification_uri_complete") or (
+        data.get("verification_uri", ENTER_BASE + "/device"))
+    print_fn("Sign in to Pollinations to approve Video Director:")
+    print_fn("  %s" % url)
+    if data.get("user_code"):
+        print_fn("  code: %s" % data["user_code"])
+    interval = max(int(data.get("interval") or 5), 1)
+    deadline = time.time() + int(data.get("expires_in") or 1800)
+    while time.time() < deadline:
+        sleep(interval)
+        token_data = _post_json(
+            ENTER_BASE + "/api/device/token",
+            {"device_code": data["device_code"]},
+            opener=opener)
+        if token_data.get("error") == "authorization_pending":
+            continue
+        key = token_data.get("access_token") or ""
+        if not key:
+            raise PollinationsError(
+                0, "sign-in failed: %s"
+                % token_data.get("error", token_data))
+        path = credentials_path or _credentials_path()
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "w", encoding="utf-8") as fh:
+            json.dump({"apiKey": key}, fh)
+        try:
+            os.chmod(path, 0o600)
+        except OSError:
+            pass
+        print_fn("Signed in. Making your video...")
+        return key
+    raise PollinationsError(0, "sign-in timed out; run it again")
+
+
 def load_api_key():
     key = os.environ.get("POLLINATIONS_API_KEY", "").strip()
     if key:
         return key
-    path = os.path.expanduser("~/.pollinations/credentials.json")
-    with open(path, "r", encoding="utf-8") as fh:
-        return json.load(fh)["apiKey"]
+    try:
+        with open(_credentials_path(), "r", encoding="utf-8") as fh:
+            key = (json.load(fh).get("apiKey") or "").strip()
+    except (OSError, ValueError, AttributeError):
+        key = ""
+    if key:
+        return key
+    return sign_in()
 
 
 class _Response:
