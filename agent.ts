@@ -208,20 +208,49 @@ export function extractText(value) {
 
 export function userPromptFrom(requestBody) {
   try {
-    const body = typeof requestBody === "string"
+    let body = typeof requestBody === "string"
       ? JSON.parse(requestBody)
       : requestBody;
     if (!body) return "";
+    // Unwrap common envelopes.
+    for (const k of ["request", "body", "payload", "data"]) {
+      if (body[k] && typeof body[k] === "object" &&
+          (body[k].messages || body[k].input || body[k].prompt)) {
+        body = body[k];
+        break;
+      }
+    }
+    if (typeof body.prompt === "string" && body.prompt.trim()) {
+      return body.prompt;
+    }
     if (typeof body.input === "string") return body.input;
+    const partText = (c) => {
+      if (typeof c === "string") return c;
+      if (Array.isArray(c)) {
+        return c
+          .filter((p) => p && typeof p.text === "string")
+          .map((p) => p.text)
+          .join(" ");
+      }
+      return "";
+    };
+    // Responses API: input is an array of items.
+    if (Array.isArray(body.input)) {
+      for (let i = body.input.length - 1; i >= 0; i--) {
+        const item = body.input[i];
+        if (!item) continue;
+        if (typeof item === "string") return item;
+        if (item.role === "user" || item.type === "message") {
+          const t = partText(item.content);
+          if (t.trim()) return t;
+        }
+      }
+    }
     const msgs = body.messages || [];
     for (let i = msgs.length - 1; i >= 0; i--) {
       if (msgs[i].role === "user") {
-        const c = msgs[i].content;
-        if (typeof c === "string") return c;
-        if (Array.isArray(c)) {
-          return c.filter((p) => p && p.type === "text")
-            .map((p) => p.text).join(" ");
-        }
+        const t = partText(msgs[i].content);
+        if (t.trim()) return t;
       }
     }
   } catch (e) { /* fall through */ }
@@ -280,20 +309,36 @@ export default async function ({ request, pollinations, mcp }) {
       "Log:",
       ...log.map((l) => `- ${l}`),
     ].join("\n");
-    // Return an OpenAI-compatible chat completion so the agent works as a
-    // drop-in text model on /v1/chat/completions.
+    // Return both chat-completion and Responses shapes: the gateway
+    // fronts code agents with a Responses provider, and either
+    // validator should find the fields it needs. Usage is estimated
+    // from text length (the real spend is the MCP/model calls above,
+    // billed to the caller at actuals).
+    const estTokens = Math.max(1, Math.ceil(body.length / 4));
     return new Response(
       JSON.stringify({
         id: "chatcmpl-video-director",
         object: "chat.completion",
         created: Math.floor(Date.now() / 1000),
         model: "video-director",
+        status: "completed",
         choices: [{
           index: 0,
           message: { role: "assistant", content: body },
           finish_reason: "stop",
         }],
-        usage: { prompt_tokens: 0, completion_tokens: 0, total_tokens: 0 },
+        output: [{
+          type: "message",
+          role: "assistant",
+          content: [{ type: "output_text", text: body }],
+        }],
+        usage: {
+          prompt_tokens: 1,
+          completion_tokens: estTokens,
+          input_tokens: 1,
+          output_tokens: estTokens,
+          total_tokens: estTokens + 1,
+        },
       }),
       { headers: { "Content-Type": "application/json" } },
     );
@@ -302,10 +347,11 @@ export default async function ({ request, pollinations, mcp }) {
   let prompt = "";
   try {
     prompt = userPromptFrom(await request.clone().text());
-  } catch (e) {
+  } catch (e) { /* try json below */ }
+  if (!prompt.trim()) {
     try {
-      prompt = userPromptFrom(await request.text());
-    } catch (e2) { /* empty prompt handled below */ }
+      prompt = userPromptFrom(await request.clone().json());
+    } catch (e) { /* empty prompt handled below */ }
   }
   if (!prompt.trim()) {
     return reply(
