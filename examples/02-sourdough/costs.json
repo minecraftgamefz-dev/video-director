@@ -1,0 +1,319 @@
+{
+  "entries": [
+    {
+      "at": "2026-12-15T12:12:31+0000",
+      "kind": "plan",
+      "model": "gpt-5.4-nano-2026-03-17",
+      "detail": "shot plan attempt 1",
+      "cost_pollen": 0.00089693,
+      "usage": {
+        "completion_tokens": 878,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 6,
+          "engine_ttft_ms": 36,
+          "engine_ttlt_ms": 5650,
+          "pre_inference_ms": 66,
+          "service_tbt_ms": 6,
+          "service_ttft_ms": 139,
+          "service_ttlt_ms": 5749,
+          "user_visible_ttft_ms": 73
+        },
+        "prompt_tokens": 492,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0
+        },
+        "total_tokens": 1370
+      }
+    },
+    {
+      "at": "2026-12-15T12:12:39+0000",
+      "kind": "image",
+      "model": "black-forest-labs/flux.1-schnell",
+      "detail": "shot 1 image: Cinematic 16:9 still image of a glass bowl with a bubbling s",
+      "cost_pollen": 0.002
+    },
+    {
+      "at": "2026-12-15T12:12:46+0000",
+      "kind": "tts",
+      "model": "openai/tts-1",
+      "detail": "shot 1 narration (109 chars)",
+      "cost_pollen": 0.001635
+    },
+    {
+      "at": "2026-12-15T12:12:52+0000",
+      "kind": "image",
+      "model": "black-forest-labs/flux.1-schnell",
+      "detail": "shot 2 image: Cinematic 16:9 still image of a wooden workbench with a fold",
+      "cost_pollen": 0.002
+    },
+    {
+      "at": "2026-12-15T12:12:58+0000",
+      "kind": "tts",
+      "model": "openai/tts-1",
+      "detail": "shot 2 narration (124 chars)",
+      "cost_pollen": 0.00186
+    },
+    {
+      "at": "2026-12-15T12:13:04+0000",
+      "kind": "image",
+      "model": "black-forest-labs/flux.1-schnell",
+      "detail": "shot 3 image: Cinematic 16:9 still image of a person gently scoring a rise",
+      "cost_pollen": 0.002
+    },
+    {
+      "at": "2026-12-15T12:13:12+0000",
+      "kind": "tts",
+      "model": "openai/tts-1",
+      "detail": "shot 3 narration (111 chars)",
+      "cost_pollen": 0.001665
+    },
+    {
+      "at": "2026-12-15T12:13:19+0000",
+      "kind": "image",
+      "model": "black-forest-labs/flux.1-schnell",
+      "detail": "shot 4 image: Cinematic 16:9 still image of a Dutch oven door opening slig",
+      "cost_pollen": 0.002
+    },
+    {
+      "at": "2026-12-15T12:13:27+0000",
+      "kind": "tts",
+      "model": "openai/tts-1",
+      "detail": "shot 4 narration (114 chars)",
+      "cost_pollen": 0.00171
+    },
+    {
+      "at": "2026-12-15T12:13:33+0000",
+      "kind": "image",
+      "model": "black-forest-labs/flux.1-schnell",
+      "detail": "shot 5 image: Cinematic 16:9 still image of a kitchen scene: a digital the",
+      "cost_pollen": 0.002
+    },
+    {
+      "at": "2026-12-15T12:13:39+0000",
+      "kind": "tts",
+      "model": "openai/tts-1",
+      "detail": "shot 5 narration (108 chars)",
+      "cost_pollen": 0.00162
+    },
+    {
+      "at": "2026-12-15T12:13:45+0000",
+      "kind": "image",
+      "model": "black-forest-labs/flux.1-schnell",
+      "detail": "shot 6 image: Cinematic 16:9 still image of a freshly baked sourdough loaf",
+      "cost_pollen": 0.002
+    },
+    {
+      "at": "2026-12-15T12:13:52+0000",
+      "kind": "tts",
+      "model": "openai/tts-1",
+      "detail": "shot 6 narration (119 chars)",
+      "cost_pollen": 0.001785
+    },
+    {
+      "at": "2026-12-15T12:16:01+0000",
+      "kind": "vision_check",
+      "model": "gpt-5.4-nano-2026-03-17",
+      "detail": "draft frame critique",
+      "cost_pollen": 0.00102964,
+      "usage": {
+        "completion_tokens": 409,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 6,
+          "engine_ttft_ms": 328,
+          "engine_ttlt_ms": 2927,
+          "pre_inference_ms": 152,
+          "service_tbt_ms": 6,
+          "service_ttft_ms": 678,
+          "service_ttlt_ms": 3291,
+          "user_visible_ttft_ms": 526
+        },
+        "prompt_tokens": 4308,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0
+        },
+        "total_tokens": 4717
+      }
+    },
+    {
+      "at": "2026-12-15T12:18:03+0000",
+      "kind": "vision_check",
+      "model": "gpt-5.4-nano-2026-03-17",
+      "detail": "final frame critique",
+      "cost_pollen": 0.00084495,
+      "usage": {
+        "completion_tokens": 212,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 6,
+          "engine_ttft_ms": 316,
+          "engine_ttlt_ms": 1661,
+          "pre_inference_ms": 151,
+          "service_tbt_ms": 6,
+          "service_ttft_ms": 672,
+          "service_ttlt_ms": 2013,
+          "user_visible_ttft_ms": 521
+        },
+        "prompt_tokens": 4308,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0
+        },
+        "total_tokens": 4520
+      }
+    },
+    {
+      "at": "2026-12-15T12:21:04+0000",
+      "kind": "vision_check",
+      "model": "gpt-5.4-nano-2026-03-17",
+      "detail": "draft frame critique",
+      "cost_pollen": 0.00090765,
+      "usage": {
+        "completion_tokens": 276,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 6,
+          "engine_ttft_ms": 311,
+          "engine_ttlt_ms": 2070,
+          "pre_inference_ms": 100,
+          "service_tbt_ms": 6,
+          "service_ttft_ms": 796,
+          "service_ttlt_ms": 2552,
+          "user_visible_ttft_ms": 696
+        },
+        "prompt_tokens": 4326,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0
+        },
+        "total_tokens": 4602
+      }
+    },
+    {
+      "at": "2026-12-15T12:23:04+0000",
+      "kind": "vision_check",
+      "model": "gpt-5.4-nano-2026-03-17",
+      "detail": "final frame critique",
+      "cost_pollen": 0.00078671,
+      "usage": {
+        "completion_tokens": 147,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 6,
+          "engine_ttft_ms": 324,
+          "engine_ttlt_ms": 1254,
+          "pre_inference_ms": 74,
+          "service_tbt_ms": 6,
+          "service_ttft_ms": 786,
+          "service_ttlt_ms": 1710,
+          "user_visible_ttft_ms": 711
+        },
+        "prompt_tokens": 4326,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0
+        },
+        "total_tokens": 4473
+      }
+    },
+    {
+      "at": "2026-12-15T12:26:36+0000",
+      "kind": "vision_check",
+      "model": "gpt-5.4-nano-2026-03-17",
+      "detail": "draft frame critique",
+      "cost_pollen": 0.00089171,
+      "usage": {
+        "completion_tokens": 259,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 7,
+          "engine_ttft_ms": 322,
+          "engine_ttlt_ms": 2114,
+          "pre_inference_ms": 99,
+          "service_tbt_ms": 7,
+          "service_ttft_ms": 621,
+          "service_ttlt_ms": 2396,
+          "user_visible_ttft_ms": 522
+        },
+        "prompt_tokens": 4326,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0
+        },
+        "total_tokens": 4585
+      }
+    },
+    {
+      "at": "2026-12-15T12:28:40+0000",
+      "kind": "vision_check",
+      "model": "gpt-5.4-nano-2026-03-17",
+      "detail": "final frame critique",
+      "cost_pollen": 0.00085328,
+      "usage": {
+        "completion_tokens": 218,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 6,
+          "engine_ttft_ms": 317,
+          "engine_ttlt_ms": 1632,
+          "pre_inference_ms": 149,
+          "service_tbt_ms": 6,
+          "service_ttft_ms": 862,
+          "service_ttlt_ms": 2173,
+          "user_visible_ttft_ms": 714
+        },
+        "prompt_tokens": 4326,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0
+        },
+        "total_tokens": 4544
+      }
+    }
+  ],
+  "total_pollen": 0.02848587,
+  "by_kind": {
+    "plan": 0.00089693,
+    "image": 0.012,
+    "tts": 0.010275,
+    "vision_check": 0.00531394
+  }
+}

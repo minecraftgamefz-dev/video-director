@@ -1,0 +1,93 @@
+{
+  "title": "How Sourdough Rises: Wild Yeast, Patience, and a Very Hot Oven",
+  "shots": [
+    {
+      "index": 1,
+      "narration": "Watch how a sourdough loaf rises: tiny wild yeast and bacteria feast, releasing gas that stretches the dough.",
+      "image_prompt": "Cinematic 16:9 still image of a glass bowl with a bubbling sourdough starter, flour-dusted rim, soft warm window light, visible gas bubbles rising through glossy dough, shallow depth of field, realistic texture, no text, no words, no logos, high detail, filmic contrast",
+      "shot_type": "title",
+      "motion": "zoom_in",
+      "diagram": null,
+      "audio_duration": 6.936,
+      "duration": 7.836,
+      "render_as": "title"
+    },
+    {
+      "index": 2,
+      "narration": "During fermentation, the yeast creates carbon dioxide, while acids strengthen gluten so the loaf can hold expanding bubbles.",
+      "image_prompt": "Cinematic 16:9 still image of a wooden workbench with a folded ball of dough under a linen cloth, faint steam, a few flour specks in the air, side lighting emphasizing elasticity, natural colors, realistic dough surface tension, no text or words, no watermark, high detail",
+      "shot_type": "image",
+      "motion": "pan_right",
+      "diagram": null,
+      "audio_duration": 7.944,
+      "duration": 8.844,
+      "render_as": "image"
+    },
+    {
+      "index": 3,
+      "narration": "To picture the key shift: fermentation builds gas, then the oven\u2019s heat makes the dough expand rapidly and set.",
+      "image_prompt": "Cinematic 16:9 still image of a person gently scoring a risen dough round on a floured surface, tight framing on the dough skin, fine flour dust, dramatic side light, micro-bubbles visible near the surface, no text or words, realistic baking prep atmosphere",
+      "shot_type": "image",
+      "motion": "zoom_in",
+      "diagram": null,
+      "audio_duration": 7.056,
+      "duration": 7.956,
+      "render_as": "image"
+    },
+    {
+      "index": 4,
+      "narration": "In the hot oven, trapped gas inflates the dough until starch gelatinizes and proteins set, locking the airy crumb.",
+      "image_prompt": "Cinematic 16:9 still image of a Dutch oven door opening slightly, bright oven glow, gentle puff of steam, a boule rising inside with pronounced oven spring, golden-brown tones forming, moody contrast, no text, no words, no logos",
+      "shot_type": "image",
+      "motion": "zoom_out",
+      "diagram": null,
+      "audio_duration": 7.2,
+      "duration": 8.1,
+      "render_as": "image"
+    },
+    {
+      "index": 5,
+      "narration": "Think in numbers: feed the starter for 24 hours, bulk rise around 4 to 6, bake near 230\u00b0C for crust and set.",
+      "image_prompt": "Cinematic 16:9 still image of a kitchen scene: a digital thermometer on the counter beside a cast-iron Dutch oven, a timer display blurred without readable numbers, dough bench, warm tungsten light, realistic utensils, no text or words, no logos, shallow depth of field",
+      "shot_type": "diagram",
+      "motion": "pan_left",
+      "diagram": {
+        "kind": "bars",
+        "title": "Typical sourdough timeline and temperatures",
+        "items": [
+          {
+            "label": "Starter feed (hours)",
+            "value": 24.0
+          },
+          {
+            "label": "Bulk fermentation (hours)",
+            "value": 5.0
+          },
+          {
+            "label": "Oven temp (\u00b0C)",
+            "value": 230.0
+          },
+          {
+            "label": "Bake time (minutes)",
+            "value": 35.0
+          }
+        ]
+      },
+      "audio_duration": 8.232,
+      "duration": 9.132,
+      "render_as": "diagram",
+      "diagram_video": "assets/diagram.mp4"
+    },
+    {
+      "index": 6,
+      "narration": "That rise is teamwork: patience to grow gas, shaping to keep structure, and heat that seals it into a final, airy loaf.",
+      "image_prompt": "Cinematic 16:9 still image of a freshly baked sourdough loaf cooling on a wire rack, steam fading, crust crackling texture, sliced cross-section showing open crumb, warm diffused backlight, rustic kitchen background, no text or words, high realism",
+      "shot_type": "image",
+      "motion": "zoom_in",
+      "diagram": null,
+      "audio_duration": 7.344,
+      "duration": 8.244,
+      "render_as": "image"
+    }
+  ]
+}
