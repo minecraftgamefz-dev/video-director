@@ -50,9 +50,11 @@ lines of 14-24 words that flow as one script.
   networks. Resume with `Range` requests and retry transient
   connection failures (see `scripts/pollinations_client.py`). Do not
   blindly retry POSTs - that can double-charge.
-- The API key comes from `POLLINATIONS_API_KEY` or
-  `~/.pollinations/credentials.json`. Never print it, never put it in
-  a log, a generated file, or a URL.
+- Sign-in is Pollinations Pay: on first run the client prints a
+  device-flow link and the user approves a scoped key in their
+  browser; it is cached in `~/.pollinations/credentials.json`
+  (`POLLINATIONS_API_KEY` overrides for automation). Never print
+  the key, never put it in a log, a generated file, or a URL.
 
 ### 3. Code-render each shot
 
