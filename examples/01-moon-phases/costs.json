@@ -1,0 +1,332 @@
+{
+  "entries": [
+    {
+      "at": "2026-12-15T11:58:07+0000",
+      "kind": "plan",
+      "model": "gpt-5.4-nano-2026-03-17",
+      "detail": "shot plan attempt 1",
+      "cost_pollen": 0.00084765,
+      "usage": {
+        "prompt_tokens": 501,
+        "completion_tokens": 824
+      },
+      "note": "reconstructed from run_log.md after render bug crash; values as logged"
+    },
+    {
+      "at": "2026-12-15T11:58:07+0000",
+      "kind": "image",
+      "model": "black-forest-labs/flux.1-schnell",
+      "detail": "shot 1 image: Cinematic 16:9 night sky with a bright crescent-like Moon ov",
+      "cost_pollen": 0.002
+    },
+    {
+      "at": "2026-12-15T11:58:07+0000",
+      "kind": "tts",
+      "model": "openai/tts-1",
+      "detail": "shot 1 narration (89 chars)",
+      "cost_pollen": 0.001335
+    },
+    {
+      "at": "2026-12-15T11:58:07+0000",
+      "kind": "image",
+      "model": "black-forest-labs/flux.1-schnell",
+      "detail": "shot 2 image: High-detail 16:9 scene showing Sun on the left casting light",
+      "cost_pollen": 0.002
+    },
+    {
+      "at": "2026-12-15T11:58:07+0000",
+      "kind": "tts",
+      "model": "openai/tts-1",
+      "detail": "shot 2 narration (84 chars)",
+      "cost_pollen": 0.00126
+    },
+    {
+      "at": "2026-12-15T11:58:07+0000",
+      "kind": "image",
+      "model": "black-forest-labs/flux.1-schnell",
+      "detail": "shot 3 image: Cinematic 16:9 sequence-like still: Earth and Moon in space ",
+      "cost_pollen": 0.002
+    },
+    {
+      "at": "2026-12-15T11:58:07+0000",
+      "kind": "tts",
+      "model": "openai/tts-1",
+      "detail": "shot 3 narration (93 chars)",
+      "cost_pollen": 0.001395
+    },
+    {
+      "at": "2026-12-15T11:58:07+0000",
+      "kind": "image",
+      "model": "black-forest-labs/flux.1-schnell",
+      "detail": "shot 4 image: A quiet 16:9 space scene with Earth and Moon, soft rim light",
+      "cost_pollen": 0.002
+    },
+    {
+      "at": "2026-12-15T11:58:07+0000",
+      "kind": "tts",
+      "model": "openai/tts-1",
+      "detail": "shot 4 narration (110 chars)",
+      "cost_pollen": 0.00165
+    },
+    {
+      "at": "2026-12-15T11:58:07+0000",
+      "kind": "image",
+      "model": "black-forest-labs/flux.1-schnell",
+      "detail": "shot 5 image: Cinematic 16:9 night landscape with Earth implied by a dista",
+      "cost_pollen": 0.002
+    },
+    {
+      "at": "2026-12-15T11:58:07+0000",
+      "kind": "tts",
+      "model": "openai/tts-1",
+      "detail": "shot 5 narration (88 chars)",
+      "cost_pollen": 0.00132
+    },
+    {
+      "at": "2026-12-15T11:58:07+0000",
+      "kind": "image",
+      "model": "black-forest-labs/flux.1-schnell",
+      "detail": "shot 6 image: Moving cinematic 16:9 shot: camera sweeps through a starry s",
+      "cost_pollen": 0.002
+    },
+    {
+      "at": "2026-12-15T11:58:07+0000",
+      "kind": "tts",
+      "model": "openai/tts-1",
+      "detail": "shot 6 narration (108 chars)",
+      "cost_pollen": 0.00162
+    },
+    {
+      "at": "2026-12-15T11:58:07+0000",
+      "kind": "clip_attempt",
+      "model": "alibaba/wan-2.2-fast",
+      "detail": "shot 6 clip attempt - refused, not charged",
+      "cost_pollen": 0.0,
+      "note": "paid_only model; quest-credit balance cannot pay for video generation"
+    },
+    {
+      "at": "2026-12-15T12:04:30+0000",
+      "kind": "vision_check",
+      "model": "gpt-5.4-nano-2026-03-17",
+      "detail": "draft frame critique",
+      "cost_pollen": 0.00097736,
+      "usage": {
+        "completion_tokens": 355,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 6,
+          "engine_ttft_ms": 261,
+          "engine_ttlt_ms": 2490,
+          "pre_inference_ms": 159,
+          "service_tbt_ms": 6,
+          "service_ttft_ms": 627,
+          "service_ttlt_ms": 2851,
+          "user_visible_ttft_ms": 468
+        },
+        "prompt_tokens": 4297,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0
+        },
+        "total_tokens": 4652
+      }
+    },
+    {
+      "at": "2026-12-15T12:05:57+0000",
+      "kind": "vision_check",
+      "model": "gpt-5.4-nano-2026-03-17",
+      "detail": "final frame critique",
+      "cost_pollen": 0.00081986,
+      "usage": {
+        "completion_tokens": 187,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 6,
+          "engine_ttft_ms": 253,
+          "engine_ttlt_ms": 1384,
+          "pre_inference_ms": 195,
+          "service_tbt_ms": 7,
+          "service_ttft_ms": 673,
+          "service_ttlt_ms": 1974,
+          "user_visible_ttft_ms": 479
+        },
+        "prompt_tokens": 4297,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0
+        },
+        "total_tokens": 4484
+      }
+    },
+    {
+      "at": "2026-12-15T12:06:40+0000",
+      "kind": "vision_check",
+      "model": "gpt-5.4-nano-2026-03-17",
+      "detail": "draft frame critique (first render pass)",
+      "cost_pollen": 0.00089925,
+      "usage": {
+        "prompt_tokens": 4270,
+        "completion_tokens": 276
+      },
+      "note": "restored from run_log.md; dropped by a stale partial-ledger resume, since fixed"
+    },
+    {
+      "at": "2026-12-15T12:06:40+0000",
+      "kind": "vision_check",
+      "model": "gpt-5.4-nano-2026-03-17",
+      "detail": "final frame critique (first render pass)",
+      "cost_pollen": 0.00075956,
+      "usage": {
+        "prompt_tokens": 4270,
+        "completion_tokens": 127
+      },
+      "note": "restored from run_log.md; dropped by a stale partial-ledger resume, since fixed"
+    },
+    {
+      "at": "2026-12-15T12:08:32+0000",
+      "kind": "vision_check",
+      "model": "gpt-5.4-nano-2026-03-17",
+      "detail": "draft frame critique",
+      "cost_pollen": 0.00073076,
+      "usage": {
+        "completion_tokens": 350,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 6,
+          "engine_ttft_ms": 248,
+          "engine_ttlt_ms": 2453,
+          "pre_inference_ms": 126,
+          "service_tbt_ms": 6,
+          "service_ttft_ms": 583,
+          "service_ttlt_ms": 2784,
+          "user_visible_ttft_ms": 457
+        },
+        "prompt_tokens": 4297,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 1792
+        },
+        "total_tokens": 4647
+      }
+    },
+    {
+      "at": "2026-12-15T12:11:59+0000",
+      "kind": "vision_check",
+      "model": "gpt-5.4-nano-2026-03-17",
+      "detail": "final frame critique",
+      "cost_pollen": 0.00051513,
+      "usage": {
+        "completion_tokens": 120,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 6,
+          "engine_ttft_ms": 245,
+          "engine_ttlt_ms": 935,
+          "pre_inference_ms": 96,
+          "service_tbt_ms": 6,
+          "service_ttft_ms": 543,
+          "service_ttlt_ms": 1228,
+          "user_visible_ttft_ms": 446
+        },
+        "prompt_tokens": 4297,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 1792
+        },
+        "total_tokens": 4417
+      }
+    },
+    {
+      "at": "2026-12-15T12:30:35+0000",
+      "kind": "vision_check",
+      "model": "gpt-5.4-nano-2026-03-17",
+      "detail": "draft frame critique",
+      "cost_pollen": 0.00100631,
+      "usage": {
+        "completion_tokens": 383,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 6,
+          "engine_ttft_ms": 263,
+          "engine_ttlt_ms": 2698,
+          "pre_inference_ms": 88,
+          "service_tbt_ms": 6,
+          "service_ttft_ms": 553,
+          "service_ttlt_ms": 2985,
+          "user_visible_ttft_ms": 465
+        },
+        "prompt_tokens": 4315,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0
+        },
+        "total_tokens": 4698
+      }
+    },
+    {
+      "at": "2026-12-15T12:32:03+0000",
+      "kind": "vision_check",
+      "model": "gpt-5.4-nano-2026-03-17",
+      "detail": "final frame critique",
+      "cost_pollen": 0.00077662,
+      "usage": {
+        "completion_tokens": 138,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "latency_checkpoint": {
+          "engine_tbt_ms": 6,
+          "engine_ttft_ms": 255,
+          "engine_ttlt_ms": 1156,
+          "pre_inference_ms": 84,
+          "service_tbt_ms": 6,
+          "service_ttft_ms": 540,
+          "service_ttlt_ms": 1435,
+          "user_visible_ttft_ms": 456
+        },
+        "prompt_tokens": 4315,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0
+        },
+        "total_tokens": 4453
+      }
+    }
+  ],
+  "total_pollen": 0.0279125,
+  "by_kind": {
+    "plan": 0.00084765,
+    "image": 0.012,
+    "tts": 0.00858,
+    "clip_attempt": 0.0,
+    "vision_check": 0.00648485
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "title": "Why the Moon Changes Shape",
+  "shots": [
+    {
+      "index": 1,
+      "narration": "The Moon always reflects sunlight, but from Earth we see different portions as it orbits.",
+      "image_prompt": "Cinematic 16:9 night sky with a bright crescent-like Moon over a calm ocean shoreline, faint stars, soft clouds, warm moonlit glow on wet sand, shallow atmospheric perspective, high realism, gentle filmic color grading, no text or words anywhere",
+      "shot_type": "title",
+      "motion": "zoom_in",
+      "diagram": null,
+      "audio_duration": 5.4,
+      "duration": 6.3,
+      "render_as": "title"
+    },
+    {
+      "index": 2,
+      "narration": "Half the Moon is lit by the Sun at all times, yet Earth views only the angled slice.",
+      "image_prompt": "High-detail 16:9 scene showing Sun on the left casting light toward the Moon in the center, with a clear day-night boundary on the lunar surface, Earth on the right observing at an angle, cinematic lighting, realistic shadows and highlights, starfield background, no labels or text",
+      "shot_type": "image",
+      "motion": "pan_right",
+      "diagram": null,
+      "audio_duration": 5.328,
+      "duration": 6.228,
+      "render_as": "image"
+    },
+    {
+      "index": 3,
+      "narration": "As the Moon moves, the illuminated fraction we see grows and shrinks, taking about 29.5 days.",
+      "image_prompt": "Cinematic 16:9 sequence-like still: Earth and Moon in space with curved orbital path, the Moon shown at several positions with smooth changing shading on its surface, subtle star parallax, vivid but natural lighting, dreamy realism, no text or words",
+      "shot_type": "image",
+      "motion": "pan_left",
+      "diagram": null,
+      "audio_duration": 6.144,
+      "duration": 7.044,
+      "render_as": "image"
+    },
+    {
+      "index": 4,
+      "narration": "Here\u2019s the key idea: new starts at 0% lit, then first quarter is 50%, full reaches 100%, last quarter returns.",
+      "image_prompt": "A quiet 16:9 space scene with Earth and Moon, soft rim lighting, and a clean sense of scale; keep the image empty of any text, focusing mood and depth so a diagram can clarify the mechanism nearby.",
+      "shot_type": "diagram",
+      "motion": "zoom_out",
+      "diagram": {
+        "kind": "bars",
+        "title": "Moon phases illuminated fraction",
+        "items": [
+          {
+            "label": "New",
+            "value": 0.0
+          },
+          {
+            "label": "First quarter",
+            "value": 50.0
+          },
+          {
+            "label": "Full",
+            "value": 100.0
+          },
+          {
+            "label": "Last quarter",
+            "value": 50.0
+          }
+        ]
+      },
+      "audio_duration": 8.016,
+      "duration": 8.916,
+      "render_as": "diagram",
+      "diagram_video": "assets/diagram.mp4"
+    },
+    {
+      "index": 5,
+      "narration": "When the Moon lines up between Earth and Sun, the lit side faces away, so it looks dark.",
+      "image_prompt": "Cinematic 16:9 night landscape with Earth implied by a distant horizon glow, the Moon positioned close to the Sun\u2019s direction in the sky with faint solar halo above, the Moon\u2019s far side illuminated but turned away from the viewer, subtle lens bloom, realistic shadows, no text or words",
+      "shot_type": "image",
+      "motion": "zoom_in",
+      "diagram": null,
+      "audio_duration": 5.664,
+      "duration": 6.564,
+      "render_as": "image"
+    },
+    {
+      "index": 6,
+      "narration": "During a full Moon, Earth sits between the Sun and Moon, so we see the entire sunlit half\u2014bright and steady.",
+      "image_prompt": "Moving cinematic 16:9 shot: camera sweeps through a starry sky toward a bright full Moon as the Sun\u2019s rays stream past in the background; the lunar surface texture and glow intensify while Earth\u2019s silhouette subtly aligns in perspective, smooth motion blur, high realism, no text or words",
+      "shot_type": "clip",
+      "motion": "pan_right",
+      "diagram": null,
+      "audio_duration": 6.288,
+      "duration": 7.188,
+      "render_as": "animated_fallback",
+      "clip_refusal": "HTTP 402: {\"success\":false,\"error\":{\"message\":\"This model uses the paid balance only. This request needs $0.0500 available. You have $0.0000. Top up (https://enter.pollinations.ai/top-up?ref=agent_low_balance_topup).\",\"code\":\"INSUFFICIENT_BALANCE\",\"timestamp\":\"2026-12-15T11:52:46.270Z\",\"fixUrl\":\"https://enter.pollinations.ai/top-up?ref=agent_low_balance_topup\"},\"status\":402}"
+    }
+  ]
+}
