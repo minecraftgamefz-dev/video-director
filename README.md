@@ -53,11 +53,15 @@ npx skills add minecraftgamefz-dev/video-director
 
 That installs the skills in `skills/` (video-director, ffmpeg-skill,
 the Manim skills and polli) into your agent. You also need
-`ffmpeg`/`ffprobe`, Python 3.10+, and a Pollinations API key
-(`POLLINATIONS_API_KEY` or `~/.pollinations/credentials.json` — get
-one at https://enter.pollinations.ai/keys). Manim is optional: with
-it, the diagram shot is a Manim scene; without it, the same spec is
-drawn as PIL animation frames.
+`ffmpeg`/`ffprobe` and Python 3.10+. Sign-in is
+[Pollinations Pay](https://github.com/pollinations/pollinations/blob/main/BRING_YOUR_OWN_POLLEN.md):
+on the first run the director prints a link, you approve a scoped
+key in your browser (text/image/audio/video models, $5 budget,
+30 days — all changeable on the consent screen, revocable any time
+at [enter.pollinations.ai](https://enter.pollinations.ai)), and
+generation is charged to your own balance. No key to create or
+paste. Manim is optional: with it, the diagram shot is a Manim
+scene; without it, the same spec is drawn as PIL animation frames.
 
 Run the pipeline directly:
 
@@ -69,16 +73,13 @@ python3 skills/video-director/scripts/director.py "Why the Moon changes shape" \
 ## Hosted agent
 
 The director also runs as a hosted Pollinations code agent
-(`agent.ts` in this repo). Call it like any other model, with the
-model name `minecraftgamefz-dev/video-director`:
-
-```bash
-curl https://gen.pollinations.ai/v1/chat/completions \
-  -H "Authorization: Bearer $POLLINATIONS_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{"model":"minecraftgamefz-dev/video-director",
-       "messages":[{"role":"user","content":"Make a 30 second video about why the Moon changes shape"}]}'
-```
+(`agent.ts` in this repo), so there is nothing to install: sign in
+to Pollinations and call it like any other model, with the model
+name `minecraftgamefz-dev/video-director` — for example from the
+Pollinations playground, or with the token Pollinations Pay issued
+your app. The agent runs on Pollinations' side and calls the image,
+narration and vision models itself; the caller never hands it a
+key of their own.
 
 It plans 3 shots, generates the images and narration, composes a
 1280×720 MP4 with the ffmpeg MCP, checks a frame with a vision
