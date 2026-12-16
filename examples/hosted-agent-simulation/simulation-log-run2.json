@@ -1,0 +1,128 @@
+{
+  "prompt": "a 15-second video about a lighthouse keeper who befriends a storm, with generated clips",
+  "title": "Lighthouse Keeper and the Storm",
+  "shots": [
+    {
+      "imagePrompt": "concrete, cinematic, realistic lighthouse at night on stormy coast, lighthouse keeper in wool coat silhouetted by rotating beam, rain streaks, dramatic lighting, shallow depth of field, high detail, no text in image",
+      "caption": "Keeper alone at sea",
+      "narration": "A lone lighthouse keeper braces against the raging storm."
+    },
+    {
+      "imagePrompt": "concrete, cinematic, close view of lighthouse lantern room window, storm clouds swirl in rhythmic patterns, keeper opens a small hatch and raises a lantern, lightning illuminating wet glass, intense atmosphere, no text in image",
+      "caption": "A storm answers back",
+      "narration": "The storm seems to listen as the keeper reaches out with steady courage."
+    },
+    {
+      "imagePrompt": "concrete, cinematic, wide shot at dawn, lighthouse beam cutting through clearing clouds, keeper laughing as wind softens, sea calms with foamy waves, warm first light, hopeful mood, high realism, no text in image",
+      "caption": "Light tames the storm",
+      "narration": "Together they hold the light, and the sea quiets to dawn."
+    }
+  ],
+  "imageUrls": [
+    "https://media.pollinations.ai/c143441fde66016296cb5a43132dfd8c1c918353dd9bfb43d5f36d03f13b5689",
+    "https://media.pollinations.ai/eea3488fb016837d770c635a4e491463df606b39db7ad093477b6257699f7fef",
+    "https://media.pollinations.ai/f2defd17e0f2d96c4a4b39b07bf15349895620de5cbf7994c760002a7a63a706"
+  ],
+  "audioUrl": "https://media.pollinations.ai/405b26996dd33561e06d5dfbd70fb83fc99cb9a270734c65b6c19ec5b4f6eb48",
+  "videoUrl": "https://media.pollinations.ai/1d2ba51e-eff9-49da-9159-d7fb887293f3",
+  "shotSeconds": 3.952,
+  "clipShot": -1,
+  "clipRefusal": "Your paid balance is empty, and this model uses the paid balance only. Top up (https://enter.pollinations.ai/top-up?ref=agent_low_balance_topup).",
+  "visionVerdict": "{\"ok\":false,\"issue\":\"Black/blank frame—no relevant image or caption visible.\"}",
+  "mcpCallsAgentBudget": 10,
+  "wallSeconds": 72.7,
+  "balanceBefore": "{\n  \"pollen\": 4.98186889,\n  \"accountBalance\": {\n    \"total\": 28.59559291,\n    \"tier\": 28.59559291,\n    \"paid\": 0,\n    \"requestLimit\": 5\n  },\n  \"note\": \"Balance in US dollars for the authenticated key. Key-scoped when the key has its own budget, otherwise account-wide.\"\n}",
+  "balanceAfter": "{\n  \"pollen\": 4.9810204,\n  \"accountBalance\": {\n    \"total\": 28.59474442,\n    \"tier\": 28.59474442,\n    \"paid\": 0,\n    \"requestLimit\": 5\n  },\n  \"note\": \"Balance in US dollars for the authenticated key. Key-scoped when the key has its own budget, otherwise account-wide.\"\n}",
+  "log": [
+    {
+      "step": "mcp pollinations.getBalance",
+      "detail": "{ \"pollen\": 4.98186889, \"accountBalance\": { \"total\": 28.59559291, \"tier\": 28.59559291, \"paid\": 0, \"requestLimit\": 5 }, \"note\": \"Balance in US dollars for the authenticated key. Key-scoped when the key has its own budget, otherwise account-wide.\" }",
+      "seconds": 0.72
+    },
+    {
+      "step": "chat plan",
+      "detail": "{ \"title\": \"Lighthouse Keeper and the Storm\", \"shots\": [ { \"imagePrompt\": \"concrete, cinematic, realistic lighthouse at night on stormy coast, lighthouse keeper in wool coat silhouetted by rotating beam, rain streaks, dramatic lighting, sha",
+      "seconds": 0.6
+    },
+    {
+      "step": "mcp pollinations.generateImage",
+      "detail": "Generated image https://media.pollinations.ai/c143441fde66016296cb5a43132dfd8c1c918353dd9bfb43d5f36d03f13b5689 image/jpeg resource_link { \"created\": 1797334995, \"data\": [ { \"url\": \"https://media.pollinations.ai/c143441fde66016296cb5a43132dfd8c1c918353dd9bfb43d5f36d03f13b5689\", \"media_type\": \"image/j",
+      "seconds": 1.08
+    },
+    {
+      "step": "mcp pollinations.generateImage",
+      "detail": "Generated image https://media.pollinations.ai/eea3488fb016837d770c635a4e491463df606b39db7ad093477b6257699f7fef image/jpeg resource_link { \"created\": 1797334996, \"data\": [ { \"url\": \"https://media.pollinations.ai/eea3488fb016837d770c635a4e491463df606b39db7ad093477b6257699f7fef\", \"media_type\": \"image/j",
+      "seconds": 0.98
+    },
+    {
+      "step": "mcp pollinations.generateImage",
+      "detail": "Generated image https://media.pollinations.ai/f2defd17e0f2d96c4a4b39b07bf15349895620de5cbf7994c760002a7a63a706 image/jpeg resource_link { \"created\": 1797334997, \"data\": [ { \"url\": \"https://media.pollinations.ai/f2defd17e0f2d96c4a4b39b07bf15349895620de5cbf7994c760002a7a63a706\", \"media_type\": \"image/j",
+      "seconds": 1.44
+    },
+    {
+      "step": "mcp pollinations.generateAudio",
+      "detail": "Generated audio https://media.pollinations.ai/405b26996dd33561e06d5dfbd70fb83fc99cb9a270734c65b6c19ec5b4f6eb48 audio/mpeg resource_link { \"url\": \"https://media.pollinations.ai/405b26996dd33561e06d5dfbd70fb83fc99cb9a270734c65b6c19ec5b4f6eb48\", \"text\": \"A lone lighthouse keeper braces against the ragi",
+      "seconds": 0.97
+    },
+    {
+      "step": "mcp ffmpeg.probeMedia",
+      "detail": "{\"source\":\"https://media.pollinations.ai/405b26996dd33561e06d5dfbd70fb83fc99cb9a270734c65b6c19ec5b4f6eb48\",\"streams\":[{\"index\":0,\"codec_name\":\"mp3\",\"codec_long_name\":\"MP3 (MPEG audio layer 3)\",\"codec_type\":\"audio\",\"codec_tag_string\":\"[0][0][0][0]\",\"codec_tag\":\"0x0000\",\"mime_codec_string\":\"mp4a.40.34",
+      "seconds": 2.89
+    },
+    {
+      "step": "timing",
+      "detail": "shotSeconds=3.95",
+      "seconds": 0
+    },
+    {
+      "step": "mcp pollinations.generateVideo",
+      "detail": "ERROR Your paid balance is empty, and this model uses the paid balance only. Top up (https://enter.pollinations.ai/top-up?ref=agent_low_balance_topup).",
+      "seconds": 0.87
+    },
+    {
+      "step": "clip fallback",
+      "detail": "refused as expected on quest credit; shot 1 stays code-rendered",
+      "seconds": 0
+    },
+    {
+      "step": "mcp ffmpeg.runFfmpeg",
+      "detail": "ERROR [Parsed_drawtext_3 @ 0x7f3551b11480] Cannot find a valid font for the family Sans [AVFilterGraph @ 0x7f3552210ec0] Error initializing filters Error : No such file or directory ",
+      "seconds": 4.16
+    },
+    {
+      "step": "compose retry",
+      "detail": "with captions failed ([Parsed_drawtext_3 @ 0x7f3551b11480] Cannot find a valid font for the family Sans [AVFilterGraph @ 0x7f3552210ec0] Error initializing filters Error : No such fi); retrying without",
+      "seconds": 0
+    },
+    {
+      "step": "mcp ffmpeg.runFfmpeg",
+      "detail": "FFmpeg output https://media.pollinations.ai/0de058b2-2887-4818-8875-2122421aeb24 video/mp4 resource_link {\"sources\":[\"https://media.pollinations.ai/c143441fde66016296cb5a43132dfd8c1c918353dd9bfb43d5f36d03f13b5689\",\"https://media.pollinations.ai/eea3488fb016837d770c635a4e491463df606b39db7ad093477b625",
+      "seconds": 40.3
+    },
+    {
+      "step": "mcp ffmpeg.runFfmpeg",
+      "detail": "FFmpeg output https://media.pollinations.ai/e54eed14-4cfc-4232-b8d1-af6c78080586 image/jpeg resource_link {\"sources\":[\"https://media.pollinations.ai/0de058b2-2887-4818-8875-2122421aeb24\"],\"args\":[\"-ss\",\"5.928\",\"-i\",\"input0\",\"-frames:v\",\"1\",\"-q:v\",\"3\"],\"outputExtension\":\"jpg\",\"url\":\"https://media.pol",
+      "seconds": 3.25
+    },
+    {
+      "step": "chat vision check",
+      "detail": "{\"ok\":false,\"issue\":\"Black/blank frame—no relevant image or caption visible.\"}",
+      "seconds": 4.43
+    },
+    {
+      "step": "vision fix",
+      "detail": "issue: Black/blank frame—no relevant image or caption visible.; re-composing without captions",
+      "seconds": 0
+    },
+    {
+      "step": "mcp ffmpeg.runFfmpeg",
+      "detail": "FFmpeg output https://media.pollinations.ai/1d2ba51e-eff9-49da-9159-d7fb887293f3 video/mp4 resource_link {\"sources\":[\"https://media.pollinations.ai/c143441fde66016296cb5a43132dfd8c1c918353dd9bfb43d5f36d03f13b5689\",\"https://media.pollinations.ai/eea3488fb016837d770c635a4e491463df606b39db7ad093477b625",
+      "seconds": 10.22
+    },
+    {
+      "step": "mcp pollinations.getBalance",
+      "detail": "{ \"pollen\": 4.9810204, \"accountBalance\": { \"total\": 28.59474442, \"tier\": 28.59474442, \"paid\": 0, \"requestLimit\": 5 }, \"note\": \"Balance in US dollars for the authenticated key. Key-scoped when the key has its own budget, otherwise account-wide.\" }",
+      "seconds": 0.74
+    }
+  ]
+}
