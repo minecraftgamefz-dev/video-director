@@ -158,6 +158,24 @@ quietly rots; our agent now warns callers to download it. A longer or
 refreshable lifetime for agent-produced outputs would help, or at least
 an expiry timestamp in the tool result.
 
+## 10. Code-agent replies must satisfy an undocumented terminal-response shape
+
+First live call to our deployed agent (2026-12-16) returned a plain
+OpenAI chat-completion object with zero usage; the gateway rejected
+it with HTTP 502, "Responses provider returned an invalid terminal
+response", even though the agent itself ran fine. The same call also
+showed the prompt arriving in a shape our parser initially missed
+(it saw an empty prompt and replied with usage instructions).
+Returning both chat-completion and Responses fields (`output` with
+an `output_text` part, `status: "completed"`) plus estimated
+non-zero usage made the identical call succeed (HTTP 200, finished
+video, 7 MCP calls). Full log:
+`examples/hosted-agent-simulation/live-call-log.md`.
+
+Suggested fix: document the exact request body a code agent
+receives and the exact response shape the gateway validates, ideally
+with a minimal hello-world agent in the docs.
+
 ---
 
 ### Not a platform problem (for honesty)
