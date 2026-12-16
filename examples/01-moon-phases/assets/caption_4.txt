@@ -1,0 +1,2 @@
+Here’s the key idea: new starts at 0% lit, then first
+quarter is 50%, full reaches 100%, last quarter returns.
